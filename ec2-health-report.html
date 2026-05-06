@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC2 Instance Fleet Health Summary</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f6f9;color:#1a1a2e;line-height:1.6;padding:2rem}
+.container{max-width:960px;margin:0 auto}
+h1{color:#1a3a5c;font-size:1.8rem;margin-bottom:.25rem}
+.subtitle{color:#555;font-size:.9rem;margin-bottom:1.5rem}
+.status-banner{background:#d4edda;border:1px solid #28a745;border-radius:8px;padding:1rem 1.5rem;font-size:1.3rem;font-weight:700;color:#155724;margin-bottom:2rem;text-align:center}
+.section{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:1.5rem;margin-bottom:1.5rem}
+.section h2{color:#1a3a5c;font-size:1.2rem;border-bottom:2px solid #3498db;padding-bottom:.4rem;margin-bottom:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.card{background:#f8f9fa;border-radius:6px;padding:1rem;text-align:center;border:1px solid #e0e0e0}
+.card .value{font-size:1.6rem;font-weight:700;color:#1a3a5c}
+.card .label{font-size:.8rem;color:#666;margin-top:.25rem}
+table{width:100%;border-collapse:collapse}
+table th,table td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid #eee}
+table th{background:#f0f4f8;color:#1a3a5c;font-weight:600;width:35%}
+.green{color:#28a745}
+.orange{color:#e67e22}
+.blue{color:#2980b9}
+.finding{padding:.5rem 0;border-bottom:1px solid #f0f0f0}
+.finding:last-child{border-bottom:none}
+.rec{margin:.4rem 0;padding-left:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>EC2 Instance Fleet Health Summary</h1>
+<p class="subtitle">AWS Account: 038321122373 | Region: us-east-1 | Generated: 2026-05-06T07:05 UTC</p>
+<div class="status-banner">🟢 HEALTHY</div>
+
+<div class="section">
+<h2>Fleet Overview</h2>
+<div class="cards">
+<div class="card"><div class="value">1</div><div class="label">Total Instances</div></div>
+<div class="card"><div class="value green">1</div><div class="label">Running</div></div>
+<div class="card"><div class="value">0</div><div class="label">Stopped</div></div>
+<div class="card"><div class="value green">0</div><div class="label">Impaired</div></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Instance Details</h2>
+<table>
+<tr><th>Instance ID</th><td>i-0d7137902d00544ca</td></tr>
+<tr><th>Name</th><td>Payroll (AIRId: Payroll)</td></tr>
+<tr><th>Type</th><td>t2.micro (1 vCPU, 1 GiB RAM)</td></tr>
+<tr><th>State</th><td class="green">✅ Running</td></tr>
+<tr><th>AZ</th><td>us-east-1b</td></tr>
+<tr><th>AMI</th><td>ami-02457590d33d576c3</td></tr>
+<tr><th>Launch Time</th><td>2025-11-21 09:17:44 UTC</td></tr>
+<tr><th>Uptime</th><td>~166 days</td></tr>
+<tr><th>Public IP</th><td>3.231.208.23</td></tr>
+<tr><th>Private IP</th><td>172.31.9.99</td></tr>
+<tr><th>VPC</th><td>vpc-0e27af04c4fe66c67</td></tr>
+<tr><th>Security Group</th><td>Payroll (sg-0418244f4b9cd6a44)</td></tr>
+<tr><th>ASG</th><td>payroll</td></tr>
+<tr><th>Launch Template</th><td>lt-0820137fb217eec5a (v13)</td></tr>
+<tr><th>Business Critical</th><td><strong>true</strong></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Health Status</h2>
+<table>
+<tr><th>System Status Check</th><td class="green">✅ Passed</td></tr>
+<tr><th>Instance Status Check</th><td class="green">✅ Passed</td></tr>
+<tr><th>StatusCheckFailed (last 1h)</th><td class="green">✅ 0 failures</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Performance Metrics (Last 1 Hour)</h2>
+<table>
+<tr><th>CPU Utilization</th><td>Average ~2.7%, Maximum ~2.87%, Stable/flat trend</td></tr>
+<tr><th>Network In</th><td>~3,400 bytes avg per 5-min period</td></tr>
+<tr><th>Network Out</th><td>~2,600 bytes avg per 5-min period</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Alarms</h2>
+<p>CloudWatch Alarms: <strong>None configured.</strong></p>
+<p style="color:#e67e22;margin-top:.5rem">⚠️ Advisory: No alarms for this business-critical instance.</p>
+</div>
+
+<div class="section">
+<h2>Findings &amp; Recommendations</h2>
+<div class="finding"><span class="orange">⚠️ Medium:</span> No CloudWatch alarms configured for business-critical instance</div>
+<div class="finding"><span class="blue">ℹ️ Low:</span> Detailed monitoring disabled (5-min granularity only)</div>
+<div class="finding"><span class="green">✅ Good:</span> Running ~166 days without issues</div>
+<div class="finding"><span class="blue">ℹ️ Low:</span> t2.micro burstable — monitor CPU credits</div>
+
+<h3 style="margin-top:1rem;color:#1a3a5c;font-size:1rem">Recommendations</h3>
+<p class="rec">1. Add CloudWatch alarms for StatusCheckFailed, CPUUtilization &gt; 80%, anomalous network</p>
+<p class="rec">2. Enable detailed monitoring (1-min granularity)</p>
+<p class="rec">3. Instance appears appropriately sized at ~2.7% avg CPU</p>
+</div>
+</div>
+</body>
+</html>

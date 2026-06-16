@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC2 Health Report - 038321122373 - us-east-1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f9;color:#1a1a2e;line-height:1.6;padding:20px}
+.container{max-width:960px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.08);overflow:hidden}
+header{background:#1a1a2e;color:#fff;padding:24px 32px}
+header h1{font-size:1.5rem;margin-bottom:8px}
+header .meta{font-size:0.85rem;opacity:0.85}
+header .meta span{margin-right:16px}
+.badge{display:inline-block;background:#27ae60;color:#fff;padding:6px 16px;border-radius:20px;font-weight:700;font-size:1rem;margin:16px 32px}
+section{padding:16px 32px 24px}
+section h2{font-size:1.1rem;border-bottom:2px solid #e8e8e8;padding-bottom:6px;margin-bottom:12px;color:#1a1a2e}
+table{width:100%;border-collapse:collapse;margin-bottom:8px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #eee}
+th{background:#f8f9fb;font-weight:600;width:40%}
+td{color:#333}
+.rec{padding:10px 14px;border-left:4px solid;margin-bottom:8px;border-radius:0 4px 4px 0;background:#fafafa}
+.rec-low{border-color:#f1c40f}
+.rec-medium{border-color:#e67e22}
+.rec-info{border-color:#3498db}
+.severity{font-weight:700;margin-right:6px}
+.severity-low{color:#f1c40f}
+.severity-medium{color:#e67e22}
+.severity-info{color:#3498db}
+@media(max-width:600px){header,section,.badge{padding-left:16px;padding-right:16px}th,td{padding:6px 8px;font-size:0.9rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>EC2 Instance Health Report</h1>
+<div class="meta">
+<span><strong>Account:</strong> 038321122373</span>
+<span><strong>Region:</strong> us-east-1</span>
+<span><strong>Report Time:</strong> 2026-05-06T08:06 UTC</span>
+</div>
+</header>
+
+<div class="badge">&#x2705; Overall Fleet Health: HEALTHY</div>
+
+<section>
+<h2>Fleet Overview</h2>
+<table>
+<tr><th>Total Instances</th><td>1</td></tr>
+<tr><th>Running</th><td>1</td></tr>
+<tr><th>Stopped</th><td>0</td></tr>
+<tr><th>Impaired</th><td>0</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Instance Details</h2>
+<table>
+<tr><th>Instance ID</th><td>i-0d7137902d00544ca</td></tr>
+<tr><th>Name/Tag</th><td>Payroll (AIRId: Payroll)</td></tr>
+<tr><th>Instance Type</th><td>t2.micro</td></tr>
+<tr><th>State</th><td>Running</td></tr>
+<tr><th>Availability Zone</th><td>us-east-1b</td></tr>
+<tr><th>VPC</th><td>vpc-0e27af04c4fe66c67</td></tr>
+<tr><th>Private IP</th><td>172.31.9.99</td></tr>
+<tr><th>Public IP</th><td>3.231.208.23</td></tr>
+<tr><th>Launch Time</th><td>2025-11-21 09:17:44 UTC</td></tr>
+<tr><th>Uptime</th><td>~166 days</td></tr>
+<tr><th>AMI</th><td>ami-02457590d33d576c3</td></tr>
+<tr><th>Platform</th><td>Linux/UNIX (x86_64)</td></tr>
+<tr><th>Security Group</th><td>Payroll (sg-0418244f4b9cd6a44)</td></tr>
+<tr><th>Business Critical</th><td>Yes</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Status Checks</h2>
+<table>
+<tr><th>System Status</th><td>&#x2705; Passed (reachability OK)</td></tr>
+<tr><th>Instance Status</th><td>&#x2705; Passed (reachability OK)</td></tr>
+<tr><th>StatusCheckFailed (last 1h)</th><td>&#x2705; 0 failures</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Performance Metrics (Last 1 Hour)</h2>
+<table>
+<tr><th colspan="2" style="background:#eef2f7">CPU Utilization</th></tr>
+<tr><th>Average</th><td>~2.7%</td></tr>
+<tr><th>Maximum</th><td>~2.9%</td></tr>
+<tr><th>Trend</th><td>Flat / Stable</td></tr>
+<tr><th colspan="2" style="background:#eef2f7">Network Activity</th></tr>
+<tr><th>NetworkIn</th><td>~3,065 bytes (~0.6 KB/s)</td></tr>
+<tr><th>NetworkOut</th><td>~2,115 bytes (~0.4 KB/s)</td></tr>
+<tr><th colspan="2" style="background:#eef2f7">Disk I/O</th></tr>
+<tr><th>DiskReadOps / DiskWriteOps</th><td>No datapoints reported (EBS-backed, metrics at volume level)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>CloudWatch Alarms</h2>
+<p>None configured for this instance.</p>
+</section>
+
+<section>
+<h2>Auto Scaling Group</h2>
+<table>
+<tr><th>ASG Name</th><td>payroll</td></tr>
+<tr><th>Desired / Min / Max</th><td>1 / 1 / 1</td></tr>
+<tr><th>Health Check Type</th><td>EC2</td></tr>
+<tr><th>Lifecycle State</th><td>InService</td></tr>
+<tr><th>ASG Health</th><td>Healthy</td></tr>
+<tr><th>Target Group</th><td>payroll-1 (via ALB)</td></tr>
+<tr><th>Launch Template</th><td>payroll (lt-0820137fb217eec5a, version 13)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Notable Observations &amp; Recommendations</h2>
+<div class="rec rec-low"><span class="severity severity-low">[Low]</span> Detailed Monitoring disabled — Consider enabling detailed monitoring (1-min intervals) given business_critical=true tag.</div>
+<div class="rec rec-medium"><span class="severity severity-medium">[Medium]</span> No CloudWatch alarms configured — Add alarms for CPU, StatusCheckFailed, and network anomalies.</div>
+<div class="rec rec-medium"><span class="severity severity-medium">[Medium]</span> Single-AZ deployment — ASG constrained to us-east-1b with min/max/desired=1. No redundancy if AZ has issues.</div>
+<div class="rec rec-low"><span class="severity severity-low">[Low]</span> t2.micro instance type — Burstable instance; CPU well within baseline (~2.7%), credits should be healthy.</div>
+<div class="rec rec-info"><span class="severity severity-info">[Info]</span> Long uptime (166 days) — Ensure OS patches and security updates are being applied.</div>
+</section>
+</div>
+</body>
+</html>
